@@ -1,7 +1,7 @@
 function setup() {
     createCanvas(600, 600);
     background("black");
-
+ 
     stroke("yellow");
     strokeWeight(2);
     line(0, height / 3, width, height / 3);
@@ -19,16 +19,16 @@ let rightMiddle: string = "";
 let leftBottom: string = "";
 let centerBottom: string = "";
 let rightBottom: string = "";
-
+ 
 function mouseClicked() {
     const isLeft: boolean = mouseX < width / 3;
     const isRight: boolean = mouseX > width * 2 / 3;
-
+ 
     const isTop: boolean = mouseY < height / 3;
     const isBottom: boolean = mouseY > height * 2 / 3;
-
+ 
     let somethingHasChanged: boolean = false;
-
+ 
     textSize(100);
     textAlign(CENTER, CENTER);
     if (isLeft) {
@@ -99,6 +99,28 @@ function mouseClicked() {
             currentPlayer = "🎄";
         }
     }
+ 
+    let winner: string = "";
+    if (leftTop !== "" && leftTop === centerTop && leftTop === rightTop) {
+        winner = leftTop;
+    } else if (leftMiddle !== "" && leftMiddle === centerMiddle && leftMiddle === rightMiddle) {
+        winner = leftMiddle;
+    } else if (leftBottom !== "" && leftBottom === centerBottom && leftBottom === rightBottom) {
+        winner = leftBottom;
+    } else if (leftTop !== "" && leftTop === leftMiddle && leftTop === leftBottom) {
+        winner = leftTop;
+    } else if (centerTop !== "" && centerTop === centerMiddle && centerTop === centerBottom) {
+        winner = centerTop;
+    } else if (rightTop !== "" && rightTop === rightMiddle && rightTop === rightBottom) {
+        winner = rightTop
+    } else if (leftTop !== "" && leftTop === centerMiddle && leftTop === rightBottom) {
+        winner = leftTop;
+    } else if (leftBottom !== "" && leftBottom === centerMiddle && leftBottom === rightTop) {
+        winner = leftBottom;
+    }
+    if (winner !== "") {
+        console.log(`Winner: ${winner}`);
+    }
 }
-
-
+ 
+ 
