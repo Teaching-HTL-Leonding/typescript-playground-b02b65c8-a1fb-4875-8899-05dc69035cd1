@@ -1,91 +1,72 @@
 function setup() {
+    createCanvas(400, 240);
+    background("white");
 
-    createCanvas(600, 300);
+    fill("lightblue");
+    rect(20, 70, 60, 60);
+    rect(320, 70, 60, 60);
 
-    //Orange field
-    fill("orange");
-    rect(0, 0, width / 3, height);
+    angleMode(DEGREES);
+    strokeWeight(2);
+    stroke(circleColor);
+    noFill();
+    circle(200, 100, 160);
+    fill(circleColor);
+    arc(200, 100, 160, 160, -90, circleArc);
 
-    //Green field
-    fill("green");
-    rect(width / 3, 0, width / 3, height);
-
-    //Purple field
-    fill("purple");
-    rect(width * 2 / 3, 0, width / 3, height);
-
-    //Draw the white stripe
-    fill("white");
-    rect(0, height * 2 / 3, width, height);
-
-    textSize(80);
+    noStroke();
     textAlign(CENTER, CENTER);
-    fill("white");
-    text("1", 0, 0, width / 3, height * 2 / 3);
-    text("2", width / 3, 0, width / 3, height * 2 / 3);
-    text("3", width * 2 / 3, 0, width / 3, height * 2 / 3);
-
-    textSize(30);
+    textSize(50);
     fill("black");
-    text(Player1, 0, height * 2 / 3, width, height / 3)
+    text("-", 20, 100, 60,);
+    text("+", 320, 100, 60,);
+    textSize(30);
+    text(percent, 200, 210);
 }
-let Player1: string = "Its Player 1 turn"
-let Player2: string = "Its Player 2 turn"
-let Player1choose: string = ""
-let Player2choose: string = ""
-let currentPlayer: string = "1"
-let Player1Win : string = "Player 1 Win"
-let Player2Win : string = "Player 2 Win"
-
+let percent: number = 50
+let circleArc: number = 90
+let circleColor: string = "green"
 
 function mouseClicked() {
 
-    const isUpper: boolean = mouseY < height * 2 / 3
-    const isLeft: boolean = mouseX < width / 3
-    const isMiddle: boolean = mouseX < width * 2 / 3
-    const isRight: boolean = mouseX > width * 2 / 3
+    const isMinus: boolean = mouseX > 20 && mouseX < 80 &&
+        mouseY > 70 && mouseY < 130
+    const isPlus: boolean = mouseX > 320 && mouseX < 380 &&
+        mouseY > 70 && mouseY < 130
 
-    if (isUpper) {
-        if (isLeft) {
-            if (currentPlayer === "1") { Player1choose = "1" }
-            if (currentPlayer === "2") { Player2choose = "1" }
-        }
-        else if (isMiddle) {
-            if (currentPlayer === "1") { Player1choose = "2" }
-            if (currentPlayer === "2") { Player2choose = "2" }
-        }
-        else if (isRight) {
-            if (currentPlayer === "1") { Player1choose = "3" }
-            if (currentPlayer === "2") { Player2choose = "3" }
+    if (isMinus) {
+        if (percent > 0) {
+            percent = percent - 10
+            circleArc = circleArc - 36
         }
     }
+    if (isPlus) {
+        if (percent < 100) {
+            percent = percent + 10
+            circleArc = circleArc + 36
+        }
+    }
+    circleColor = "green"
+    if (percent < 30 || percent > 70)
+        circleColor = "red"
 
+    noStroke();
     fill("white");
-    rect(0, height * 2 / 3, width, height);
+    rect(170, 190, 60, 60);
+    rect(90, 10, 200, 200)
     fill("black");
-    text(Player2, 0, height * 2 / 3, width, height / 3);
+    text(percent, 200, 210);
 
-    if (currentPlayer === "2") {
+    angleMode(DEGREES);
+    strokeWeight(2);
+    stroke(circleColor);
+    noFill();
+    circle(200, 100, 160);
+    fill(circleColor);
+    arc(200, 100, 160, 160, -90, circleArc);
 
-        if ((Player1choose === "1" && Player2choose === "1") ||
-            (Player1choose === "2" && Player2choose === "2") ||
-            (Player1choose === "3" && Player2choose === "3") ||
-            (Player1choose === "1" && Player2choose === "3")) {
-            fill("white");
-            rect(0, height * 2 / 3, width, height);
-            fill("black");
-            text(Player1Win + "" + Player1choose + "+" + Player2choose, 0, height * 2 / 3, width, height / 3);
-        }
-        if ((Player1choose === "1" && Player2choose === "2") ||
-            (Player1choose === "2" && Player2choose === "1") ||
-            (Player1choose === "2" && Player2choose === "3") ||
-            (Player1choose === "3" && Player2choose === "2")) {
-            fill("white");
-            rect(0, height * 2 / 3, width, height);
-            fill("black");
-            text(Player2Win + "" + Player1choose + "+" +  Player2choose, 0, height * 2 / 3, width, height / 3);
-        }
-    }
-    if (currentPlayer === "1") { currentPlayer = "2" }
-    else {currentPlayer = "1"; }
+
+
+
+
 }
